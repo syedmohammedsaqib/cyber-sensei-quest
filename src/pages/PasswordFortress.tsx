@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { Lock, Check, X, Shield, RefreshCw } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const PasswordFortress = () => {
   const [password, setPassword] = useState("");
@@ -22,7 +22,6 @@ const PasswordFortress = () => {
   const [gameComplete, setGameComplete] = useState(false);
 
   const evaluatePassword = (pwd: string) => {
-    // Update requirements
     const updatedRequirements = {
       length: pwd.length >= 12,
       uppercase: /[A-Z]/.test(pwd),
@@ -37,7 +36,6 @@ const PasswordFortress = () => {
     };
     setRequirements(updatedRequirements);
 
-    // Generate feedback
     const newFeedback: string[] = [];
     if (!updatedRequirements.length) 
       newFeedback.push("Password should be at least 12 characters long");
@@ -52,14 +50,12 @@ const PasswordFortress = () => {
     if (!updatedRequirements.noCommon) 
       newFeedback.push("Avoid common words and sequences");
 
-    // Calculate strength
     const metRequirements = Object.values(updatedRequirements).filter(Boolean).length;
     const newStrength = Math.min(100, Math.round((metRequirements / 6) * 100));
     
     setStrength(newStrength);
     setFeedback(newFeedback);
     
-    // Check if all requirements are met
     if (Object.values(updatedRequirements).every(Boolean) && pwd.length >= 12) {
       setGameComplete(true);
     } else {
@@ -189,9 +185,12 @@ const PasswordFortress = () => {
               <Shield className="w-8 h-8 text-cyber-success" />
             </div>
             <h2 className="text-2xl font-bold mb-2">Fortress Secured!</h2>
-            <p className="text-cyber-foreground/80">
+            <p className="text-cyber-foreground/80 mb-4">
               Excellent! You've created a strong password that meets all security requirements.
             </p>
+            <div className="p-4 bg-cyber-background rounded-lg border border-cyber-success/30 mb-4">
+              <p className="text-sm font-mono">Your secure password: {password}</p>
+            </div>
           </div>
 
           <div className="p-4 bg-cyber-muted rounded-md border border-cyber-primary/30 mb-6">
@@ -205,10 +204,19 @@ const PasswordFortress = () => {
             </ul>
           </div>
 
-          <Button onClick={resetGame} className="cyber-btn">
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Try Another Password
-          </Button>
+          <div className="space-y-4">
+            <Link 
+              to="/phishing" 
+              className="cyber-btn bg-cyber-primary text-white w-full inline-flex items-center justify-center"
+            >
+              <Shield className="w-4 h-4 mr-2" />
+              Play Phishing Defense
+            </Link>
+            <Button onClick={resetGame} className="cyber-btn w-full">
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Try Another Password
+            </Button>
+          </div>
         </div>
       )}
     </Layout>
@@ -233,7 +241,6 @@ const RequirementItem = ({ met, text }: RequirementItemProps) => (
   </div>
 );
 
-// List of common words/patterns to avoid
 const commonPasswords = [
   "password",
   "123456",
@@ -257,4 +264,3 @@ const commonPasswords = [
 ];
 
 export default PasswordFortress;
-

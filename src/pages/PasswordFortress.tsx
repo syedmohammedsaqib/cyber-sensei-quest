@@ -137,8 +137,7 @@ const PasswordFortress = () => {
             </div>
             <Progress 
               value={strength} 
-              className="h-2 bg-cyber-muted"
-              indicatorClassName={cn("transition-all", getStrengthColor())}
+              className={cn("h-2 bg-cyber-muted", getStrengthColor())}
             />
           </div>
 
@@ -258,3 +257,4 @@ const commonPasswords = [
 ];
 
 export default PasswordFortress;
+

@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,6 +9,7 @@ import PasswordFortress from "./pages/PasswordFortress";
 import SecurityTrivia from "./pages/SecurityTrivia";
 import LearnMore from "./pages/LearnMore";
 import NotFound from "./pages/NotFound";
+import NetworkDefense from "./pages/NetworkDefense";
 
 const queryClient = new QueryClient();
 
@@ -23,9 +23,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/phishing" element={<PhishingDefense />} />
           <Route path="/password" element={<PasswordFortress />} />
+          <Route path="/network" element={<NetworkDefense />} />
           <Route path="/trivia" element={<SecurityTrivia />} />
           <Route path="/learn" element={<LearnMore />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

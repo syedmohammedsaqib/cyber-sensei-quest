@@ -1,4 +1,3 @@
-
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
 import { Shield, Lock, Brain, Trophy, ArrowRight } from "lucide-react";
@@ -38,7 +37,7 @@ const Index = () => {
           <span>Available Challenges</span>
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <GameCard
             title="Phishing Defense"
             description="Train your eye to spot malicious emails, texts, and websites. Learn the tactics used by scammers to steal information."
@@ -54,6 +53,14 @@ const Index = () => {
             path="/password"
             difficulty="medium"
             className="animate-float [animation-delay:0.5s]"
+          />
+          <GameCard
+            title="Network Defense"
+            description="Analyze network activities and identify potential security threats. Protect your systems from unauthorized access."
+            icon={<Shield className="w-6 h-6" />}
+            path="/network"
+            difficulty="medium"
+            className="animate-float [animation-delay:0.75s]"
           />
           <GameCard
             title="Security Trivia"

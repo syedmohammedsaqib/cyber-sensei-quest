@@ -1,0 +1,88 @@
+
+import { ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Shield, Info, Lock, Brain, Terminal, Home } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface LayoutProps {
+  children: ReactNode;
+}
+
+const Layout = ({ children }: LayoutProps) => {
+  const location = useLocation();
+  
+  const navItems = [
+    { name: "Home", path: "/", icon: <Home className="w-5 h-5" /> },
+    { name: "Phishing Defense", path: "/phishing", icon: <Shield className="w-5 h-5" /> },
+    { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
+    { name: "Security Trivia", path: "/trivia", icon: <Brain className="w-5 h-5" /> },
+    { name: "Learn More", path: "/learn", icon: <Info className="w-5 h-5" /> },
+  ];
+
+  return (
+    <div className="min-h-screen bg-cyber-background text-cyber-foreground bg-cyber-grid">
+      <div className="flex flex-col md:flex-row max-w-7xl mx-auto">
+        {/* Sidebar/Navigation */}
+        <aside className="bg-cyber-muted backdrop-blur-sm md:w-64 w-full md:min-h-screen p-4 border-r border-cyber-primary/30">
+          <div className="flex items-center mb-8 px-2">
+            <Terminal className="w-8 h-8 text-cyber-neon mr-2" />
+            <h1 className="text-xl font-bold font-mono text-cyber-neon">
+              CYBER<span className="text-cyber-primary">SENSEI</span>
+            </h1>
+          </div>
+          
+          <nav className="space-y-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={cn(
+                  "flex items-center px-4 py-3 rounded-md transition-all duration-200 hover:bg-cyber-background group",
+                  location.pathname === item.path
+                    ? "bg-cyber-background border-l-4 border-cyber-primary"
+                    : "border-l-4 border-transparent"
+                )}
+              >
+                <span className={cn(
+                  "mr-3 transition-colors duration-200",
+                  location.pathname === item.path
+                    ? "text-cyber-primary"
+                    : "text-cyber-foreground group-hover:text-cyber-primary"
+                )}>
+                  {item.icon}
+                </span>
+                <span className={cn(
+                  "font-medium transition-colors duration-200",
+                  location.pathname === item.path
+                    ? "text-cyber-primary"
+                    : "text-cyber-foreground group-hover:text-cyber-primary"
+                )}>
+                  {item.name}
+                </span>
+              </Link>
+            ))}
+          </nav>
+          
+          <div className="mt-auto pt-8">
+            <div className="px-4 py-3 bg-cyber-background rounded-md border border-cyber-primary/20">
+              <div className="text-xs text-cyber-foreground/70">THREAT LEVEL</div>
+              <div className="flex items-center mt-1">
+                <div className="h-2 flex-1 bg-cyber-muted rounded-full overflow-hidden">
+                  <div className="h-full w-3/4 bg-gradient-to-r from-cyber-success to-cyber-warning rounded-full"></div>
+                </div>
+                <span className="ml-2 text-sm font-medium text-cyber-warning">75%</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+        
+        {/* Main content */}
+        <main className="flex-1 p-4 md:p-6 overflow-hidden">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default Layout;

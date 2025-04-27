@@ -4,6 +4,7 @@ import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { MessageSquare, Check, X, ChevronRight, RefreshCw } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 
 interface ScamPattern {
   pattern: string;
@@ -37,6 +38,7 @@ const ScamMessageChecker = () => {
   const [message, setMessage] = useState("");
   const [analysis, setAnalysis] = useState<string[]>([]);
   const [isChecking, setIsChecking] = useState(false);
+  const [checkedMessage, setCheckedMessage] = useState("");
 
   const checkMessage = () => {
     if (!message.trim()) {
@@ -54,6 +56,7 @@ const ScamMessageChecker = () => {
     });
 
     setAnalysis(foundPatterns);
+    setCheckedMessage(message);
     setIsChecking(false);
 
     if (foundPatterns.length === 0) {
@@ -64,6 +67,7 @@ const ScamMessageChecker = () => {
   const resetCheck = () => {
     setMessage("");
     setAnalysis([]);
+    setCheckedMessage("");
   };
 
   return (
@@ -80,7 +84,7 @@ const ScamMessageChecker = () => {
       </div>
 
       <div className="cyber-card mb-6">
-        <textarea
+        <Textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Paste the suspicious message here..."
@@ -106,6 +110,15 @@ const ScamMessageChecker = () => {
           </Button>
         </div>
       </div>
+
+      {checkedMessage && (
+        <div className="cyber-card mb-6">
+          <h2 className="text-xl font-bold mb-4">Message Analyzed</h2>
+          <div className="p-4 bg-cyber-background rounded-md border border-cyber-primary/20">
+            <p className="text-cyber-foreground/90 whitespace-pre-wrap">{checkedMessage}</p>
+          </div>
+        </div>
+      )}
 
       {analysis.length > 0 && (
         <div className="cyber-card">

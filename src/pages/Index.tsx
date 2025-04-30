@@ -1,7 +1,7 @@
 
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, CirclePlay } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -51,6 +51,25 @@ const Index = () => {
           ))}
         </div>
 
+        {/* Chatbot featured section */}
+        <div className="mb-12 p-6 bg-cyber-muted/80 border border-cyber-primary/30 rounded-lg">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
+            <div className="mb-4 md:mb-0">
+              <h2 className="text-2xl font-bold flex items-center text-cyber-neon">
+                <MessageSquare className="w-6 h-6 mr-2" />
+                <span>AI Cyber Security Assistant</span>
+              </h2>
+              <p className="mt-2 text-cyber-foreground/80 max-w-2xl">
+                Get expert advice on cybersecurity issues, scams, legal remedies under Indian law, and protection measures. Our AI assistant can help with any security concerns you have.
+              </p>
+            </div>
+            <Link to="/chatbot" className="cyber-btn">
+              Ask the Expert
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
         {/* Game cards */}
         <h2 className="text-2xl font-bold mb-6 flex items-center">
           <Trophy className="w-6 h-6 text-cyber-warning mr-2" />
@@ -64,7 +83,6 @@ const Index = () => {
             icon={<Shield className="w-6 h-6" />}
             path="/phishing"
             difficulty="easy"
-            className="animate-float"
           />
           <GameCard
             title="Password Fortress"
@@ -72,7 +90,6 @@ const Index = () => {
             icon={<Lock className="w-6 h-6" />}
             path="/password"
             difficulty="medium"
-            className="animate-float [animation-delay:0.5s]"
           />
           <GameCard
             title="Cyber Awareness"
@@ -80,7 +97,6 @@ const Index = () => {
             icon={<Zap className="w-6 h-6" />}
             path="/cyber-awareness"
             difficulty="medium"
-            className="animate-float [animation-delay:0.75s]"
           />
           <GameCard
             title="Scam Message Checker"
@@ -88,15 +104,13 @@ const Index = () => {
             icon={<MessageSquare className="w-6 h-6" />}
             path="/scam-checker"
             difficulty="easy"
-            className="animate-float [animation-delay:1s]"
           />
           <GameCard
-            title="Security Chatbot"
-            description="Ask questions about cybersecurity, report scams, and get advice on legal remedies under Indian law."
-            icon={<MessageSquare className="w-6 h-6" />}
-            path="/chatbot"
-            difficulty="easy"
-            className="animate-float [animation-delay:1.25s]"
+            title="Data Breach Simulator"
+            description="Experience a simulated data breach and learn how to respond effectively to protect sensitive information."
+            icon={<CirclePlay className="w-6 h-6" />}
+            path="/data-breach"
+            difficulty="hard"
           />
           {!username && (
             <GameCard
@@ -105,7 +119,6 @@ const Index = () => {
               icon={<User className="w-6 h-6" />}
               path="/login"
               difficulty="easy"
-              className="animate-float [animation-delay:1.5s]"
             />
           )}
         </div>

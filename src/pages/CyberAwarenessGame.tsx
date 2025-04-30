@@ -252,9 +252,6 @@ const CyberAwarenessGame = () => {
     }
   };
 
-  // Need to import these icons
-  const Shield = Lock = Smartphone = Brain = Zap;
-
   const getCategoryName = (category: string): string => {
     switch (category) {
       case "online-safety":
@@ -419,11 +416,6 @@ const CyberAwarenessGame = () => {
       )}
     </Layout>
   );
-};
-
-// Helper function for tailwind conditional classes
-const cn = (...classes: any[]) => {
-  return classes.filter(Boolean).join(" ");
 };
 
 export default CyberAwarenessGame;

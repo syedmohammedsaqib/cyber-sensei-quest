@@ -1,7 +1,7 @@
 
 import { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Shield, Info, Lock, Brain, Terminal, Home } from "lucide-react";
+import { Shield, Info, Lock, Brain, Terminal, Home, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface LayoutProps {
@@ -15,7 +15,7 @@ const Layout = ({ children }: LayoutProps) => {
     { name: "Home", path: "/", icon: <Home className="w-5 h-5" /> },
     { name: "Phishing Defense", path: "/phishing", icon: <Shield className="w-5 h-5" /> },
     { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
-    { name: "Security Trivia", path: "/trivia", icon: <Brain className="w-5 h-5" /> },
+    { name: "Cyber Awareness", path: "/cyber-awareness", icon: <Zap className="w-5 h-5" /> },
     { name: "Learn More", path: "/learn", icon: <Info className="w-5 h-5" /> },
   ];
 

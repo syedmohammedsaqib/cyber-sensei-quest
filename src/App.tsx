@@ -7,12 +7,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import PhishingDefense from "./pages/PhishingDefense";
 import PasswordFortress from "./pages/PasswordFortress";
-import SecurityTrivia from "./pages/SecurityTrivia";
 import LearnMore from "./pages/LearnMore";
 import NotFound from "./pages/NotFound";
 import NetworkDefense from "./pages/NetworkDefense";
 import ScamMessageChecker from "./pages/ScamMessageChecker";
-import WifiChecker from "./pages/WifiChecker";
+import CyberAwarenessGame from "./pages/CyberAwarenessGame";
 
 const queryClient = new QueryClient();
 
@@ -27,10 +26,9 @@ const App = () => (
           <Route path="/phishing" element={<PhishingDefense />} />
           <Route path="/password" element={<PasswordFortress />} />
           <Route path="/network" element={<NetworkDefense />} />
-          <Route path="/trivia" element={<SecurityTrivia />} />
           <Route path="/learn" element={<LearnMore />} />
           <Route path="/scam-checker" element={<ScamMessageChecker />} />
-          <Route path="/wifi-checker" element={<WifiChecker />} />
+          <Route path="/cyber-awareness" element={<CyberAwarenessGame />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

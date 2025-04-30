@@ -1,7 +1,7 @@
 
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, WifiOff } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Index = () => {
@@ -64,11 +64,11 @@ const Index = () => {
             className="animate-float [animation-delay:0.75s]"
           />
           <GameCard
-            title="Security Trivia"
-            description="Test your cybersecurity knowledge with challenging questions across various security domains."
-            icon={<Brain className="w-6 h-6" />}
-            path="/trivia"
-            difficulty="hard"
+            title="Cyber Awareness"
+            description="Learn critical cybersecurity skills through interactive scenarios. Master how to protect yourself online."
+            icon={<Zap className="w-6 h-6" />}
+            path="/cyber-awareness"
+            difficulty="medium"
             className="animate-float [animation-delay:1s]"
           />
           <GameCard
@@ -78,14 +78,6 @@ const Index = () => {
             path="/scam-checker"
             difficulty="easy"
             className="animate-float [animation-delay:1.25s]"
-          />
-          <GameCard
-            title="WiFi Security Check"
-            description="Learn to identify secure and risky WiFi networks. Practice making safe connection choices."
-            icon={<WifiOff className="w-6 h-6" />}
-            path="/wifi-checker"
-            difficulty="easy"
-            className="animate-float [animation-delay:1.5s]"
           />
         </div>
       </div>

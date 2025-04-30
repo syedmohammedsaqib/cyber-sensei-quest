@@ -17,43 +17,59 @@ interface Email {
 const phishingEmails: Email[] = [
   {
     id: 1,
-    sender: "security@bankofamerica-secure.net",
-    subject: "Urgent: Your Account Has Been Compromised",
-    content: "Dear Valued Customer, We have detected unusual activity on your account. Click here to verify your identity and secure your account immediately. Failure to verify within 24 hours will result in account suspension.",
+    sender: "netflixhelp@secureauth-verify.com",
+    subject: "Your Netflix Account Has Been Suspended",
+    content: "Dear Customer, We've detected unusual login activity from your Netflix account. To continue watching, please update your payment information by clicking on the button below. Failure to do so within 24 hours will result in permanent suspension of your account.",
     isPhishing: true,
-    clue: "Look at the sender's email domain - legitimate banks don't use hyphenated domains that look similar to real ones."
+    clue: "Netflix would never use a third-party domain like 'secureauth-verify.com'. The domain is a red flag."
   },
   {
     id: 2,
-    sender: "customer.service@amazon.com",
-    subject: "Your Amazon Order #8732941",
-    content: "Thank you for your Amazon purchase. Your order #8732941 has been shipped and is expected to arrive on April 29. You can track your package using the order number on your account page.",
+    sender: "newsletter@target.com",
+    subject: "Your Weekly Target Deals",
+    content: "Check out this week's hottest deals, exclusively for Target RedCard members. Save 15% on electronics and home goods until Sunday. View your personalized offers at target.com/deals or in the Target app.",
     isPhishing: false,
-    clue: "This is a legitimate email from Amazon with proper formatting, no suspicious links, and no urgent action required."
+    clue: "This is a legitimate promotional email from Target with proper formatting and branding. No urgent action required."
   },
   {
     id: 3,
-    sender: "noreply@docusign.com",
-    subject: "Document Ready for Signature",
-    content: "You have a document ready for signature. Please review and sign the attached document: Contract_2023.doc",
+    sender: "irs-refund@tax-services.net",
+    subject: "Unclaimed Tax Refund Notice: Immediate Action Required",
+    content: "Our records indicate that you have an unclaimed tax refund of $1,247.63. To receive your refund, please fill out the attached form with your Social Security Number, date of birth, and bank account information for direct deposit.",
     isPhishing: true,
-    clue: "DocuSign doesn't send .doc attachments; they provide links to their secure platform. The attachment is likely malware."
+    clue: "The IRS never initiates contact via email about tax refunds, and would never ask for sensitive personal information through email attachments."
   },
   {
     id: 4,
-    sender: "help@spotify.com",
-    subject: "Your Spotify Premium Subscription",
-    content: "Your monthly Spotify Premium subscription has been processed successfully. The next payment of $9.99 will be charged on May 26, 2023. You can view your payment history and subscription details in your account settings.",
+    sender: "no-reply@ups.com",
+    subject: "UPS Delivery Notification #UPS87523461",
+    content: "Your package has arrived at our delivery facility. Expected delivery date: Tomorrow before 8:00 PM. Track your shipment status: ups.com/track. Reference: UPS87523461.",
     isPhishing: false,
-    clue: "This is a legitimate transactional email from Spotify with proper information about your subscription."
+    clue: "This is a standard UPS delivery notification with a legitimate tracking number format and no suspicious links or requests."
   },
   {
     id: 5,
-    sender: "paypal@mail-secure-notification.com",
-    subject: "PayPal: Unauthorized Login Attempt",
-    content: "Dear Customer, We've detected a login attempt from an unknown device. If this wasn't you, please click here to secure your account immediately. Your account has been temporarily limited until you verify your identity.",
+    sender: "microsoft365-noreply@microsoftverify.org",
+    subject: "URGENT: Microsoft Account Security Breach Detected",
+    content: "We've detected multiple login attempts to your Microsoft 365 account from an unrecognized device in Romania. If this wasn't you, click here to secure your account immediately. Your files and data may be at risk.",
     isPhishing: true,
-    clue: "The email domain is suspicious. PayPal would use paypal.com, not a domain with 'mail-secure-notification' in it."
+    clue: "Microsoft emails come from microsoft.com domains, not third-party domains like 'microsoftverify.org'. Also, the urgent language is designed to create panic."
+  },
+  {
+    id: 6,
+    sender: "support@apple.com",
+    subject: "Your Apple ID Receipt",
+    content: "Dear Customer, Thank you for your purchase. Apple Subscription - Apple Music, $9.99. Transaction Date: April 29, 2023. If you did not make this purchase, please visit appleid.apple.com to review your account.",
+    isPhishing: false,
+    clue: "This is a legitimate receipt from Apple with the correct domain, proper formatting, and directs you to the official Apple website."
+  },
+  {
+    id: 7,
+    sender: "service@amazonshopping-delivery.com",
+    subject: "Your Amazon Order Cannot Be Shipped",
+    content: "Order #85293177: We were unable to deliver your package due to an issue with your address. To receive your package, please verify your address and payment details within 12 hours: [VERIFY NOW]",
+    isPhishing: true,
+    clue: "Amazon emails come from amazon.com domains, not 'amazonshopping-delivery.com'. The urgent tone and request for payment details are red flags."
   }
 ];
 

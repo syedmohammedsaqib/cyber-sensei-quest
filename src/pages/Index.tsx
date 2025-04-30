@@ -1,10 +1,18 @@
 
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 const Index = () => {
+  const [username, setUsername] = useState<string | null>(null);
+  
+  useEffect(() => {
+    const storedUsername = localStorage.getItem("username");
+    setUsername(storedUsername);
+  }, []);
+
   const stats = [
     { label: "Phishing Attempts Blocked", value: "2.4B+" },
     { label: "Account Breaches", value: "83M+" },
@@ -15,6 +23,17 @@ const Index = () => {
   return (
     <Layout>
       <div className="mb-12">
+        {username && (
+          <div className="mb-8 p-4 bg-cyber-muted/30 border border-cyber-primary/20 rounded-lg">
+            <h2 className="text-xl font-bold text-cyber-neon">
+              Welcome back, <span className="text-cyber-primary">{username}</span>!
+            </h2>
+            <p className="mt-2 text-cyber-foreground/80">
+              Continue your journey to become a cybersecurity expert.
+            </p>
+          </div>
+        )}
+
         <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon via-cyber-primary to-cyber-accent">
           Cyber Sensei Quest
         </h1>
@@ -38,7 +57,7 @@ const Index = () => {
           <span>Available Challenges</span>
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <GameCard
             title="Phishing Defense"
             description="Train your eye to spot malicious emails, texts, and websites. Learn the tactics used by scammers to steal information."
@@ -56,20 +75,12 @@ const Index = () => {
             className="animate-float [animation-delay:0.5s]"
           />
           <GameCard
-            title="Network Defense"
-            description="Analyze network activities and identify potential security threats. Protect your systems from unauthorized access."
-            icon={<Shield className="w-6 h-6" />}
-            path="/network"
-            difficulty="easy"
-            className="animate-float [animation-delay:0.75s]"
-          />
-          <GameCard
             title="Cyber Awareness"
             description="Learn critical cybersecurity skills through interactive scenarios. Master how to protect yourself online."
             icon={<Zap className="w-6 h-6" />}
             path="/cyber-awareness"
             difficulty="medium"
-            className="animate-float [animation-delay:1s]"
+            className="animate-float [animation-delay:0.75s]"
           />
           <GameCard
             title="Scam Message Checker"
@@ -77,8 +88,26 @@ const Index = () => {
             icon={<MessageSquare className="w-6 h-6" />}
             path="/scam-checker"
             difficulty="easy"
+            className="animate-float [animation-delay:1s]"
+          />
+          <GameCard
+            title="Security Chatbot"
+            description="Ask questions about cybersecurity, report scams, and get advice on legal remedies under Indian law."
+            icon={<MessageSquare className="w-6 h-6" />}
+            path="/chatbot"
+            difficulty="easy"
             className="animate-float [animation-delay:1.25s]"
           />
+          {!username && (
+            <GameCard
+              title="Create Account"
+              description="Set up your profile to track progress, save preferences, and personalize your cybersecurity learning journey."
+              icon={<User className="w-6 h-6" />}
+              path="/login"
+              difficulty="easy"
+              className="animate-float [animation-delay:1.5s]"
+            />
+          )}
         </div>
       </div>
 

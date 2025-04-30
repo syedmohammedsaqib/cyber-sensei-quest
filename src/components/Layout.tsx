@@ -1,8 +1,9 @@
 
-import { ReactNode } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Shield, Info, Lock, Brain, Terminal, Home, Zap } from "lucide-react";
+import { ReactNode, useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Shield, Info, Lock, Brain, Terminal, Home, Zap, MessageSquare, User, LogOut, LogIn } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface LayoutProps {
   children: ReactNode;
@@ -10,12 +11,28 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [username, setUsername] = useState<string | null>(null);
+  
+  // Check for logged in user on component mount
+  useEffect(() => {
+    const storedUsername = localStorage.getItem("username");
+    setUsername(storedUsername);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("username");
+    setUsername(null);
+    navigate("/login");
+  };
   
   const navItems = [
     { name: "Home", path: "/", icon: <Home className="w-5 h-5" /> },
     { name: "Phishing Defense", path: "/phishing", icon: <Shield className="w-5 h-5" /> },
     { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
     { name: "Cyber Awareness", path: "/cyber-awareness", icon: <Zap className="w-5 h-5" /> },
+    { name: "Chatbot", path: "/chatbot", icon: <MessageSquare className="w-5 h-5" /> },
+    { name: "Scam Checker", path: "/scam-checker", icon: <Shield className="w-5 h-5" /> },
     { name: "Learn More", path: "/learn", icon: <Info className="w-5 h-5" /> },
   ];
 
@@ -29,6 +46,39 @@ const Layout = ({ children }: LayoutProps) => {
             <h1 className="text-xl font-bold font-mono text-cyber-neon">
               CYBER<span className="text-cyber-primary">SENSEI</span>
             </h1>
+          </div>
+          
+          {/* User info section */}
+          <div className="mb-6 p-3 bg-cyber-background/50 rounded-lg border border-cyber-primary/20">
+            {username ? (
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <div className="w-8 h-8 rounded-full bg-cyber-primary flex items-center justify-center text-cyber-background">
+                    <User className="w-4 h-4" />
+                  </div>
+                  <div className="ml-2">
+                    <p className="font-medium text-sm text-cyber-foreground">{username}</p>
+                    <p className="text-xs text-cyber-foreground/70">Cyber Defender</p>
+                  </div>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="text-cyber-foreground/70 hover:text-cyber-neon"
+                >
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="flex items-center justify-between p-1 hover:text-cyber-neon"
+              >
+                <span className="text-sm">Sign in</span>
+                <LogIn className="w-4 h-4" />
+              </Link>
+            )}
           </div>
           
           <nav className="space-y-2">

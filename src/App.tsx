@@ -13,7 +13,7 @@ import ScamMessageChecker from "./pages/ScamMessageChecker";
 import CyberAwarenessGame from "./pages/CyberAwarenessGame";
 import Login from "./pages/Login";
 import CyberSecurityChatbot from "./pages/CyberSecurityChatbot";
-import DataBreachSimulator from "./pages/DataBreachSimulator";
+import DigitalSafetyQuiz from "./pages/DigitalSafetyQuiz";
 
 const queryClient = new QueryClient();
 
@@ -32,7 +32,7 @@ const App = () => (
           <Route path="/scam-checker" element={<ScamMessageChecker />} />
           <Route path="/cyber-awareness" element={<CyberAwarenessGame />} />
           <Route path="/chatbot" element={<CyberSecurityChatbot />} />
-          <Route path="/data-breach" element={<DataBreachSimulator />} />
+          <Route path="/digital-safety-quiz" element={<DigitalSafetyQuiz />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

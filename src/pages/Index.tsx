@@ -1,7 +1,7 @@
 
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, CirclePlay } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -106,11 +106,11 @@ const Index = () => {
             difficulty="easy"
           />
           <GameCard
-            title="Data Breach Simulator"
-            description="Experience a simulated data breach and learn how to respond effectively to protect sensitive information."
-            icon={<CirclePlay className="w-6 h-6" />}
-            path="/data-breach"
-            difficulty="hard"
+            title="Digital Safety Quiz"
+            description="Test your cybersecurity knowledge with our fun, interactive quiz. Perfect for beginners to learn safety basics."
+            icon={<Gamepad className="w-6 h-6" />}
+            path="/digital-safety-quiz"
+            difficulty="easy"
           />
           {!username && (
             <GameCard

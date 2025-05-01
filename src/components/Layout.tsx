@@ -1,7 +1,6 @@
-
 import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Shield, Info, Lock, Brain, Terminal, Home, Zap, MessageSquare, User, LogOut, LogIn, CirclePlay } from "lucide-react";
+import { Shield, Info, Lock, Brain, Terminal, Home, Zap, MessageSquare, User, LogOut, LogIn, Gamepad } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -32,7 +31,7 @@ const Layout = ({ children }: LayoutProps) => {
     { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
     { name: "Cyber Awareness", path: "/cyber-awareness", icon: <Zap className="w-5 h-5" /> },
     { name: "Scam Checker", path: "/scam-checker", icon: <Shield className="w-5 h-5" /> },
-    { name: "Data Breach Sim", path: "/data-breach", icon: <CirclePlay className="w-5 h-5" /> },
+    { name: "Digital Safety Quiz", path: "/digital-safety-quiz", icon: <Gamepad className="w-5 h-5" /> },
     { name: "AI Assistant", path: "/chatbot", icon: <MessageSquare className="w-5 h-5" /> },
     { name: "Learn More", path: "/learn", icon: <Info className="w-5 h-5" /> },
   ];

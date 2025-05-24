@@ -11,6 +11,7 @@ interface GameCardProps {
   path: string;
   difficulty: "easy" | "medium" | "hard";
   className?: string;
+  buttonText?: string;
 }
 
 const GameCard = ({ 
@@ -19,7 +20,8 @@ const GameCard = ({
   icon, 
   path, 
   difficulty,
-  className 
+  className,
+  buttonText = "Play Game"
 }: GameCardProps) => {
   const difficultyColor = {
     easy: "text-cyber-success",
@@ -51,7 +53,7 @@ const GameCard = ({
         to={path} 
         className="cyber-btn inline-flex items-center justify-center w-full"
       >
-        Play Game
+        {buttonText}
         <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
       </Link>
     </div>

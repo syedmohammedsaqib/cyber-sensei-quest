@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 const Index = () => {
   const [username, setUsername] = useState<string | null>(null);
   const [userStats, setUserStats] = useState({
-    phishingScore: 0,
     passwordScore: 0,
     totalScore: 0,
     level: "Beginner",
@@ -90,8 +89,8 @@ const Index = () => {
                 <div className="text-sm text-cyber-foreground/70">Current Level</div>
               </div>
               <div className="text-center p-4 bg-cyber-background/50 rounded-lg">
-                <div className="text-2xl font-bold text-cyber-success">{userStats.phishingScore}</div>
-                <div className="text-sm text-cyber-foreground/70">Phishing Score</div>
+                <div className="text-2xl font-bold text-cyber-success">{userStats.passwordScore}</div>
+                <div className="text-sm text-cyber-foreground/70">Password Score</div>
               </div>
               <div className="text-center p-4 bg-cyber-background/50 rounded-lg">
                 <div className="text-2xl font-bold text-cyber-accent">{userStats.gamesPlayed}</div>
@@ -133,6 +132,7 @@ const Index = () => {
             icon={<Shield className="w-6 h-6" />}
             path="/phishing"
             difficulty="easy"
+            buttonText="Start Challenge"
           />
           <GameCard
             title="Password Fortress"
@@ -140,6 +140,7 @@ const Index = () => {
             icon={<Lock className="w-6 h-6" />}
             path="/password"
             difficulty="medium"
+            buttonText="Check Your Password Strength"
           />
           <GameCard
             title="Scam Message Checker"
@@ -147,16 +148,8 @@ const Index = () => {
             icon={<MessageSquare className="w-6 h-6" />}
             path="/scam-checker"
             difficulty="easy"
+            buttonText="Verify Your Message"
           />
-          {!username && (
-            <GameCard
-              title="Create Account"
-              description="Set up your profile to track progress, save preferences, and personalize your cybersecurity learning journey."
-              icon={<User className="w-6 h-6" />}
-              path="/login"
-              difficulty="easy"
-            />
-          )}
         </div>
       </div>
 

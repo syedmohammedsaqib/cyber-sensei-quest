@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,7 @@ interface Email {
   clue: string;
 }
 
-const phishingEmails: Email[] = [
+const allPhishingEmails: Email[] = [
   {
     id: 1,
     sender: "netflixhelp@secureauth-verify.com",
@@ -70,6 +69,30 @@ const phishingEmails: Email[] = [
     content: "Order #85293177: We were unable to deliver your package due to an issue with your address. To receive your package, please verify your address and payment details within 12 hours: [VERIFY NOW]",
     isPhishing: true,
     clue: "Amazon emails come from amazon.com domains, not 'amazonshopping-delivery.com'. The urgent tone and request for payment details are red flags."
+  },
+  {
+    id: 8,
+    sender: "security@paypal.com",
+    subject: "PayPal Payment Confirmation",
+    content: "You've sent $299.99 to TechSupport Solutions. If you didn't authorize this payment, please log in to your PayPal account immediately to dispute this transaction.",
+    isPhishing: false,
+    clue: "This appears to be a legitimate PayPal notification with the correct domain and standard format for payment confirmations."
+  },
+  {
+    id: 9,
+    sender: "admin@bankofamerica-security.net",
+    subject: "Verify Your Account to Prevent Closure",
+    content: "Due to suspicious activity, your Bank of America account will be closed in 48 hours unless you verify your identity. Click here to confirm your SSN and account details immediately.",
+    isPhishing: true,
+    clue: "Bank of America would use their official domain, not 'bankofamerica-security.net'. Banks don't ask for SSN verification via email."
+  },
+  {
+    id: 10,
+    sender: "noreply@github.com",
+    subject: "GitHub Security Alert",
+    content: "A new SSH key was added to your GitHub account from IP 192.168.1.100. If this was you, no action is needed. If not, please review your account security settings.",
+    isPhishing: false,
+    clue: "This is a standard GitHub security notification with proper domain and formatting. GitHub regularly sends these alerts for account changes."
   }
 ];
 
@@ -77,17 +100,39 @@ const PhishingDefense = () => {
   const [currentEmail, setCurrentEmail] = useState<Email | null>(null);
   const [score, setScore] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [totalQuestions, setTotalQuestions] = useState(phishingEmails.length);
+  const [totalQuestions] = useState(5); // Show only 5 random emails per game
   const [gameStatus, setGameStatus] = useState<"playing" | "result" | "feedback">("playing");
   const [showClue, setShowClue] = useState(false);
-  const [shuffledEmails, setShuffledEmails] = useState<Email[]>([]);
+  const [selectedEmails, setSelectedEmails] = useState<Email[]>([]);
 
-  // Shuffle emails when component mounts
+  // Shuffle and select random emails when component mounts
   useEffect(() => {
-    const shuffled = [...phishingEmails].sort(() => Math.random() - 0.5);
-    setShuffledEmails(shuffled);
-    setCurrentEmail(shuffled[0]);
-  }, []);
+    const shuffled = [...allPhishingEmails].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, totalQuestions);
+    setSelectedEmails(selected);
+    setCurrentEmail(selected[0]);
+  }, [totalQuestions]);
+
+  const updateUserStats = (gameScore: number) => {
+    const username = localStorage.getItem("username");
+    if (!username) return;
+
+    const currentStats = localStorage.getItem("userStats");
+    const stats = currentStats ? JSON.parse(currentStats) : {
+      phishingScore: 0,
+      passwordScore: 0,
+      totalScore: 0,
+      level: "Beginner",
+      gamesPlayed: 0
+    };
+
+    // Update stats
+    stats.phishingScore = Math.max(stats.phishingScore, gameScore);
+    stats.gamesPlayed += 1;
+    stats.totalScore = stats.phishingScore + stats.passwordScore;
+
+    localStorage.setItem("userStats", JSON.stringify(stats));
+  };
 
   const handleAnswer = (isPhishingResponse: boolean) => {
     if (!currentEmail) return;
@@ -110,17 +155,19 @@ const PhishingDefense = () => {
     
     if (currentQuestion + 1 < totalQuestions) {
       setCurrentQuestion(currentQuestion + 1);
-      setCurrentEmail(shuffledEmails[currentQuestion + 1]);
+      setCurrentEmail(selectedEmails[currentQuestion + 1]);
       setGameStatus("playing");
     } else {
       setGameStatus("result");
+      updateUserStats(score);
     }
   };
 
   const restartGame = () => {
-    const shuffled = [...phishingEmails].sort(() => Math.random() - 0.5);
-    setShuffledEmails(shuffled);
-    setCurrentEmail(shuffled[0]);
+    const shuffled = [...allPhishingEmails].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, totalQuestions);
+    setSelectedEmails(selected);
+    setCurrentEmail(selected[0]);
     setCurrentQuestion(0);
     setScore(0);
     setGameStatus("playing");

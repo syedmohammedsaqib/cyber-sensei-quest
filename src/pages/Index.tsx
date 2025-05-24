@@ -1,17 +1,39 @@
 
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 const Index = () => {
   const [username, setUsername] = useState<string | null>(null);
+  const [userStats, setUserStats] = useState({
+    phishingScore: 0,
+    passwordScore: 0,
+    totalScore: 0,
+    level: "Beginner",
+    gamesPlayed: 0
+  });
   
   useEffect(() => {
     const storedUsername = localStorage.getItem("username");
     setUsername(storedUsername);
+    
+    // Load user stats from localStorage
+    const stats = localStorage.getItem("userStats");
+    if (stats) {
+      const parsedStats = JSON.parse(stats);
+      setUserStats(parsedStats);
+    }
   }, []);
+
+  const calculateLevel = (totalScore: number) => {
+    if (totalScore >= 100) return "Cyber Expert";
+    if (totalScore >= 75) return "Advanced Defender";
+    if (totalScore >= 50) return "Intermediate Guardian";
+    if (totalScore >= 25) return "Security Apprentice";
+    return "Beginner";
+  };
 
   const stats = [
     { label: "Phishing Attempts Blocked", value: "2.4B+" },
@@ -50,6 +72,34 @@ const Index = () => {
             </div>
           ))}
         </div>
+
+        {/* User Scoreboard */}
+        {username && (
+          <div className="mb-12 p-6 bg-cyber-muted/80 border border-cyber-primary/30 rounded-lg">
+            <div className="flex items-center mb-4">
+              <Award className="w-6 h-6 text-cyber-warning mr-2" />
+              <h2 className="text-2xl font-bold text-cyber-neon">Your Progress</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="text-center p-4 bg-cyber-background/50 rounded-lg">
+                <div className="text-2xl font-bold text-cyber-primary">{userStats.totalScore}</div>
+                <div className="text-sm text-cyber-foreground/70">Total Score</div>
+              </div>
+              <div className="text-center p-4 bg-cyber-background/50 rounded-lg">
+                <div className="text-2xl font-bold text-cyber-warning">{calculateLevel(userStats.totalScore)}</div>
+                <div className="text-sm text-cyber-foreground/70">Current Level</div>
+              </div>
+              <div className="text-center p-4 bg-cyber-background/50 rounded-lg">
+                <div className="text-2xl font-bold text-cyber-success">{userStats.phishingScore}</div>
+                <div className="text-sm text-cyber-foreground/70">Phishing Score</div>
+              </div>
+              <div className="text-center p-4 bg-cyber-background/50 rounded-lg">
+                <div className="text-2xl font-bold text-cyber-accent">{userStats.gamesPlayed}</div>
+                <div className="text-sm text-cyber-foreground/70">Games Played</div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Chatbot featured section */}
         <div className="mb-12 p-6 bg-cyber-muted/80 border border-cyber-primary/30 rounded-lg">
@@ -92,24 +142,10 @@ const Index = () => {
             difficulty="medium"
           />
           <GameCard
-            title="Cyber Awareness"
-            description="Learn critical cybersecurity skills through interactive scenarios. Master how to protect yourself online."
-            icon={<Zap className="w-6 h-6" />}
-            path="/cyber-awareness"
-            difficulty="medium"
-          />
-          <GameCard
             title="Scam Message Checker"
             description="Check suspicious messages for common scam patterns and learn how to identify potential threats."
             icon={<MessageSquare className="w-6 h-6" />}
             path="/scam-checker"
-            difficulty="easy"
-          />
-          <GameCard
-            title="Digital Safety Quiz"
-            description="Test your cybersecurity knowledge with our fun, interactive quiz. Perfect for beginners to learn safety basics."
-            icon={<Gamepad className="w-6 h-6" />}
-            path="/digital-safety-quiz"
             difficulty="easy"
           />
           {!username && (

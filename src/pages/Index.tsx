@@ -1,4 +1,3 @@
-
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
 import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch } from "lucide-react";
@@ -149,14 +148,6 @@ const Index = () => {
             path="/scam-checker"
             difficulty="easy"
             buttonText="Verify Your Message"
-          />
-          <GameCard
-            title="Threat Analysis Center"
-            description="Analyse suspicious files, domains, IPs and URLs to detect malware and other breaches, automatically share them with the security community."
-            icon={<FileSearch className="w-6 h-6" />}
-            path="/chatbot"
-            difficulty="medium"
-            buttonText="Analyze Threats"
           />
         </div>
       </div>

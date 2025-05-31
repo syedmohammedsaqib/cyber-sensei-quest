@@ -30,7 +30,6 @@ const Layout = ({ children }: LayoutProps) => {
     { name: "Phishing Defense", path: "/phishing", icon: <Shield className="w-5 h-5" /> },
     { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
     { name: "Scam Checker", path: "/scam-checker", icon: <Shield className="w-5 h-5" /> },
-    { name: "AI Assistant", path: "/chatbot", icon: <MessageSquare className="w-5 h-5" /> },
     { name: "Learn More", path: "/learn", icon: <Info className="w-5 h-5" /> },
   ];
 

@@ -1,3 +1,4 @@
+
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
 import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch } from "lucide-react";
@@ -98,25 +99,6 @@ const Index = () => {
             </div>
           </div>
         )}
-
-        {/* Chatbot featured section */}
-        <div className="mb-12 p-6 bg-cyber-muted/80 border border-cyber-primary/30 rounded-lg">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
-            <div className="mb-4 md:mb-0">
-              <h2 className="text-2xl font-bold flex items-center text-cyber-neon">
-                <MessageSquare className="w-6 h-6 mr-2" />
-                <span>AI Cyber Security Assistant</span>
-              </h2>
-              <p className="mt-2 text-cyber-foreground/80 max-w-2xl">
-                Get expert advice on cybersecurity issues, scams, legal remedies under Indian law, and protection measures. Our AI assistant can help with any security concerns you have.
-              </p>
-            </div>
-            <Link to="/chatbot" className="cyber-btn">
-              Ask the Expert
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
-          </div>
-        </div>
 
         {/* Game cards */}
         <h2 className="text-2xl font-bold mb-6 flex items-center">

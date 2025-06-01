@@ -1,6 +1,7 @@
 
 import { useRef, useEffect } from "react";
 import ChatMessage from "./ChatMessage";
+import { Shield } from "lucide-react";
 
 interface Message {
   id: number;
@@ -35,7 +36,8 @@ const ChatContainer = ({ messages, isLoading, username }: ChatContainerProps) =>
         {isLoading && (
           <div className="flex w-max max-w-[80%] rounded-lg p-4 bg-cyber-muted border border-cyber-secondary/30">
             <div className="flex items-center space-x-2">
-              <span className="text-cyber-primary font-semibold">🤖 AI Assistant</span>
+              <Shield className="w-4 h-4 text-cyber-primary mr-2" />
+              <span className="text-cyber-primary font-semibold">CyberAssistBot</span>
               <div className="flex items-center space-x-1 ml-2">
                 <div className="w-2 h-2 rounded-full bg-cyber-primary animate-pulse"></div>
                 <div className="w-2 h-2 rounded-full bg-cyber-primary animate-pulse delay-150"></div>

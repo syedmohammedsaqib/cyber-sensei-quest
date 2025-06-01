@@ -1,6 +1,6 @@
 
 import { cn } from "@/lib/utils";
-import { User, Bot } from "lucide-react";
+import { User, Shield } from "lucide-react";
 
 interface ChatMessageProps {
   message: {
@@ -31,10 +31,10 @@ const ChatMessage = ({ message, username }: ChatMessageProps) => {
           {message.isUser ? (
             <User className="w-4 h-4 text-cyber-neon mr-2" />
           ) : (
-            <Bot className="w-4 h-4 text-cyber-primary mr-2" />
+            <Shield className="w-4 h-4 text-cyber-primary mr-2" />
           )}
           <span className={message.isUser ? "text-cyber-neon font-semibold" : "text-cyber-primary font-semibold"}>
-            {message.isUser ? username || "You" : "AI Assistant"}
+            {message.isUser ? username || "You" : "CyberAssistBot"}
           </span>
         </div>
         <div className={cn(

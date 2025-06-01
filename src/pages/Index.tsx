@@ -1,4 +1,3 @@
-
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
 import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch } from "lucide-react";
@@ -108,12 +107,12 @@ const Index = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <GameCard
-            title="AI Chatbot"
-            description="Chat with our intelligent AI assistant for help with any questions, learning, or problem-solving needs."
-            icon={<MessageSquare className="w-6 h-6" />}
+            title="CyberAssistBot"
+            description="Get expert help for cybercrime victims. Report incidents, understand your rights, and get step-by-step recovery guidance."
+            icon={<Shield className="w-6 h-6" />}
             path="/ai-chatbot"
             difficulty="easy"
-            buttonText="Start Chatting"
+            buttonText="Get Help Now"
           />
           <GameCard
             title="Phishing Defense"
@@ -134,7 +133,7 @@ const Index = () => {
           <GameCard
             title="Scam Message Checker"
             description="Check suspicious messages for common scam patterns and learn how to identify potential threats."
-            icon={<MessageSquare className="w-6 h-6" />}
+            icon={<FileSearch className="w-6 h-6" />}
             path="/scam-checker"
             difficulty="easy"
             buttonText="Verify Your Message"

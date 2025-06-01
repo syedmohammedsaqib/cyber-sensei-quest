@@ -11,7 +11,7 @@ import LearnMore from "./pages/LearnMore";
 import NotFound from "./pages/NotFound";
 import ScamMessageChecker from "./pages/ScamMessageChecker";
 import Login from "./pages/Login";
-import CyberSecurityAssistant from "./pages/CyberSecurityAssistant";
+import CyberSecurityChatbot from "./pages/CyberSecurityChatbot";
 
 const queryClient = new QueryClient();
 
@@ -28,7 +28,7 @@ const App = () => (
           <Route path="/password" element={<PasswordFortress />} />
           <Route path="/learn" element={<LearnMore />} />
           <Route path="/scam-checker" element={<ScamMessageChecker />} />
-          <Route path="/cyber-assistant" element={<CyberSecurityAssistant />} />
+          <Route path="/cyber-chatbot" element={<CyberSecurityChatbot />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

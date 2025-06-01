@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 const PasswordFortress = () => {
   const [password, setPassword] = useState("");
   const [strength, setStrength] = useState(0);
+  const [safetyPercentage, setSafetyPercentage] = useState(0);
   const [feedback, setFeedback] = useState<string[]>([]);
   const [requirements, setRequirements] = useState({
     length: false,
@@ -53,7 +54,19 @@ const PasswordFortress = () => {
     const metRequirements = Object.values(updatedRequirements).filter(Boolean).length;
     const newStrength = Math.min(100, Math.round((metRequirements / 6) * 100));
     
+    // Calculate safety percentage based on multiple factors
+    let safety = 0;
+    if (pwd.length >= 8) safety += 20;
+    if (pwd.length >= 12) safety += 20;
+    if (pwd.length >= 16) safety += 10;
+    if (updatedRequirements.uppercase) safety += 10;
+    if (updatedRequirements.lowercase) safety += 10;
+    if (updatedRequirements.number) safety += 10;
+    if (updatedRequirements.special) safety += 10;
+    if (updatedRequirements.noCommon) safety += 10;
+    
     setStrength(newStrength);
+    setSafetyPercentage(Math.min(100, safety));
     setFeedback(newFeedback);
     
     if (Object.values(updatedRequirements).every(Boolean) && pwd.length >= 12) {
@@ -73,6 +86,12 @@ const PasswordFortress = () => {
     return "bg-cyber-success";
   };
 
+  const getSafetyColor = () => {
+    if (safetyPercentage < 40) return "text-cyber-danger";
+    if (safetyPercentage < 70) return "text-cyber-warning";
+    return "text-cyber-success";
+  };
+
   const getStrengthText = () => {
     if (strength < 33) return "Weak";
     if (strength < 67) return "Moderate";
@@ -83,6 +102,7 @@ const PasswordFortress = () => {
   const resetGame = () => {
     setPassword("");
     setStrength(0);
+    setSafetyPercentage(0);
     setFeedback([]);
     setGameComplete(false);
   };
@@ -115,6 +135,19 @@ const PasswordFortress = () => {
               placeholder="Enter a strong password..."
               autoComplete="off"
             />
+          </div>
+
+          {/* Password Safety Percentage */}
+          <div className="mb-6 p-4 bg-cyber-background/50 rounded-lg border border-cyber-primary/20">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-lg font-bold">Password Safety:</span>
+              <span className={cn("text-2xl font-bold", getSafetyColor())}>
+                {safetyPercentage}%
+              </span>
+            </div>
+            <div className="text-sm text-cyber-foreground/70">
+              This percentage indicates how safe your password is against common attacks
+            </div>
           </div>
 
           <div className="mb-4">
@@ -186,10 +219,11 @@ const PasswordFortress = () => {
             </div>
             <h2 className="text-2xl font-bold mb-2">Fortress Secured!</h2>
             <p className="text-cyber-foreground/80 mb-4">
-              Excellent! You've created a strong password that meets all security requirements.
+              Excellent! You've created a strong password with {safetyPercentage}% safety rating.
             </p>
             <div className="p-4 bg-cyber-background rounded-lg border border-cyber-success/30 mb-4">
               <p className="text-sm font-mono">Your secure password: {password}</p>
+              <p className="text-lg font-bold text-cyber-success mt-2">Safety: {safetyPercentage}%</p>
             </div>
           </div>
 

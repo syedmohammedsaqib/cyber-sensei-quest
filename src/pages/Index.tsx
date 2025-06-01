@@ -1,7 +1,7 @@
 
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch, AlertTriangle, Phone } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -61,38 +61,6 @@ const Index = () => {
         <p className="text-xl text-cyber-foreground/80 mb-8 max-w-3xl">
           Master the art of cybersecurity through interactive games, challenges, and learning. Defend against threats and become a digital security expert.
         </p>
-
-        {/* Emergency Cyber Assistant Feature */}
-        <div className="mb-12 p-6 bg-gradient-to-r from-red-900/20 via-orange-900/20 to-red-900/20 border border-red-500/30 rounded-lg">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
-            <div className="mb-4 md:mb-0">
-              <h2 className="text-2xl font-bold flex items-center text-red-400">
-                <AlertTriangle className="w-6 h-6 mr-2 animate-pulse" />
-                <span>🚨 Emergency Cybersecurity Assistant</span>
-              </h2>
-              <p className="mt-2 text-cyber-foreground/80 max-w-2xl">
-                Get immediate help with cybercrime, fraud, scams, and digital threats. Real-time guidance based on Indian cyber laws with step-by-step incident response.
-              </p>
-              <div className="mt-3 flex items-center text-sm text-red-300">
-                <Phone className="w-4 h-4 mr-1" />
-                <span>For emergencies, call 1930 immediately</span>
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Link to="/cyber-assistant" className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold flex items-center transition-colors">
-                Get Emergency Help
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-              <button 
-                onClick={() => window.open('tel:1930')}
-                className="border border-red-500 text-red-400 hover:bg-red-500/10 px-6 py-2 rounded-lg text-sm flex items-center justify-center transition-colors"
-              >
-                <Phone className="w-4 h-4 mr-1" />
-                Call 1930
-              </button>
-            </div>
-          </div>
-        </div>
         
         {/* Stats section */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
@@ -139,6 +107,14 @@ const Index = () => {
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <GameCard
+            title="Cyber Chatbot"
+            description="Get instant help with online scams, money transfer issues, and other cybersecurity problems through our AI chatbot."
+            icon={<MessageSquare className="w-6 h-6" />}
+            path="/cyber-chatbot"
+            difficulty="easy"
+            buttonText="Get Help Now"
+          />
           <GameCard
             title="Phishing Defense"
             description="Train your eye to spot malicious emails, texts, and websites. Learn the tactics used by scammers to steal information."

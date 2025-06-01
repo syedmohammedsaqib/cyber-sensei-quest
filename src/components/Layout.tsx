@@ -1,7 +1,7 @@
 
 import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Shield, Info, Lock, Brain, Terminal, Home, Zap, MessageSquare, User, LogOut, LogIn, Gamepad, AlertTriangle } from "lucide-react";
+import { Shield, Info, Lock, Brain, Terminal, Home, Zap, MessageSquare, User, LogOut, LogIn, Gamepad } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -28,7 +28,7 @@ const Layout = ({ children }: LayoutProps) => {
   
   const navItems = [
     { name: "Home", path: "/", icon: <Home className="w-5 h-5" /> },
-    { name: "Cyber Assistant", path: "/cyber-assistant", icon: <AlertTriangle className="w-5 h-5" />, urgent: true },
+    { name: "Cyber Chatbot", path: "/cyber-chatbot", icon: <MessageSquare className="w-5 h-5" /> },
     { name: "Phishing Defense", path: "/phishing", icon: <Shield className="w-5 h-5" /> },
     { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
     { name: "Scam Checker", path: "/scam-checker", icon: <Shield className="w-5 h-5" /> },
@@ -89,17 +89,14 @@ const Layout = ({ children }: LayoutProps) => {
                   "flex items-center px-4 py-3 rounded-md transition-all duration-200 hover:bg-cyber-background group",
                   location.pathname === item.path
                     ? "bg-cyber-background border-l-4 border-cyber-primary"
-                    : "border-l-4 border-transparent",
-                  item.urgent && "border border-red-500/30 bg-red-900/20"
+                    : "border-l-4 border-transparent"
                 )}
               >
                 <span className={cn(
                   "mr-3 transition-colors duration-200",
                   location.pathname === item.path
                     ? "text-cyber-primary"
-                    : item.urgent 
-                      ? "text-red-400 group-hover:text-red-300"
-                      : "text-cyber-foreground group-hover:text-cyber-primary"
+                    : "text-cyber-foreground group-hover:text-cyber-primary"
                 )}>
                   {item.icon}
                 </span>
@@ -107,17 +104,10 @@ const Layout = ({ children }: LayoutProps) => {
                   "font-medium transition-colors duration-200",
                   location.pathname === item.path
                     ? "text-cyber-primary"
-                    : item.urgent
-                      ? "text-red-400 group-hover:text-red-300"
-                      : "text-cyber-foreground group-hover:text-cyber-primary"
+                    : "text-cyber-foreground group-hover:text-cyber-primary"
                 )}>
                   {item.name}
                 </span>
-                {item.urgent && (
-                  <span className="ml-auto px-1.5 py-0.5 text-xs bg-red-500 text-white rounded">
-                    EMERGENCY
-                  </span>
-                )}
               </Link>
             ))}
           </nav>

@@ -108,12 +108,12 @@ const Index = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <GameCard
-            title="Cyber Chatbot"
-            description="Get instant help with online scams, money transfer issues, and other cybersecurity problems through our AI chatbot."
+            title="AI Chatbot"
+            description="Chat with our intelligent AI assistant for help with any questions, learning, or problem-solving needs."
             icon={<MessageSquare className="w-6 h-6" />}
-            path="/cyber-chatbot"
+            path="/ai-chatbot"
             difficulty="easy"
-            buttonText="Get Help Now"
+            buttonText="Start Chatting"
           />
           <GameCard
             title="Phishing Defense"

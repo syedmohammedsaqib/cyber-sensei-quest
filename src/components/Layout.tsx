@@ -1,4 +1,3 @@
-
 import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Shield, Info, Lock, Brain, Terminal, Home, Zap, MessageSquare, User, LogOut, LogIn, Gamepad } from "lucide-react";
@@ -29,7 +28,7 @@ const Layout = ({ children }: LayoutProps) => {
   const navItems = [
     { name: "Home", path: "/", icon: <Home className="w-5 h-5" /> },
     { name: "CyberAssistBot", path: "/ai-chatbot", icon: <Shield className="w-5 h-5" /> },
-    { name: "Knowledge Hub", path: "/knowledge-hub", icon: <Brain className="w-5 h-5" /> },
+    { name: "Digital Safety Quiz", path: "/digital-safety-quiz", icon: <Gamepad className="w-5 h-5" /> },
     { name: "Phishing Defense", path: "/phishing", icon: <Shield className="w-5 h-5" /> },
     { name: "Password Fortress", path: "/password", icon: <Lock className="w-5 h-5" /> },
     { name: "Scam Checker", path: "/scam-checker", icon: <Shield className="w-5 h-5" /> },

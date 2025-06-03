@@ -1,4 +1,3 @@
-
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
 import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch, BookOpen } from "lucide-react";
@@ -99,12 +98,12 @@ const Index = () => {
             buttonText="Get Help Now"
           />
           <GameCard
-            title="Cyber Knowledge Hub"
-            description="Expand your cybersecurity expertise with interactive quizzes, case studies, and the latest threat intelligence."
-            icon={<BookOpen className="w-6 h-6" />}
-            path="/knowledge-hub"
-            difficulty="medium"
-            buttonText="Learn More"
+            title="Digital Safety Quiz"
+            description="Test your cybersecurity knowledge with interactive questions covering passwords, phishing, privacy, and online safety."
+            icon={<Gamepad className="w-6 h-6" />}
+            path="/digital-safety-quiz"
+            difficulty="easy"
+            buttonText="Start Quiz"
           />
           <GameCard
             title="Phishing Defense"

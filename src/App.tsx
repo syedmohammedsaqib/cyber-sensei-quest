@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,7 +12,7 @@ import NotFound from "./pages/NotFound";
 import ScamMessageChecker from "./pages/ScamMessageChecker";
 import Login from "./pages/Login";
 import AIChatbot from "./pages/AIChatbot";
-import KnowledgeHub from "./pages/KnowledgeHub";
+import DigitalSafetyQuiz from "./pages/DigitalSafetyQuiz";
 
 const queryClient = new QueryClient();
 
@@ -29,7 +30,7 @@ const App = () => (
           <Route path="/learn" element={<LearnMore />} />
           <Route path="/scam-checker" element={<ScamMessageChecker />} />
           <Route path="/ai-chatbot" element={<AIChatbot />} />
-          <Route path="/knowledge-hub" element={<KnowledgeHub />} />
+          <Route path="/digital-safety-quiz" element={<DigitalSafetyQuiz />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

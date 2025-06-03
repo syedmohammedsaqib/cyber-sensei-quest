@@ -1,8 +1,9 @@
+
 import { useState, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Shield, AlertTriangle, Check, X, ChevronRight, RefreshCw } from "lucide-react";
+import { Shield, AlertTriangle, Check, X, ChevronRight, RefreshCw, SkipForward } from "lucide-react";
 
 interface Email {
   id: number;
@@ -163,6 +164,17 @@ const PhishingDefense = () => {
     }
   };
 
+  const getNewQuestions = () => {
+    const shuffled = [...allPhishingEmails].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, totalQuestions);
+    setSelectedEmails(selected);
+    setCurrentEmail(selected[0]);
+    setCurrentQuestion(0);
+    setGameStatus("playing");
+    setShowClue(false);
+    toast.success("New set of questions loaded!");
+  };
+
   const restartGame = () => {
     const shuffled = [...allPhishingEmails].sort(() => Math.random() - 0.5);
     const selected = shuffled.slice(0, totalQuestions);
@@ -176,9 +188,19 @@ const PhishingDefense = () => {
 
   return (
     <Layout>
-      <div className="mb-6 flex items-center">
-        <Shield className="w-8 h-8 text-cyber-primary mr-3" />
-        <h1 className="text-3xl font-bold">Phishing Defense</h1>
+      <div className="mb-6 flex items-center justify-between">
+        <div className="flex items-center">
+          <Shield className="w-8 h-8 text-cyber-primary mr-3" />
+          <h1 className="text-3xl font-bold">Phishing Defense</h1>
+        </div>
+        <Button
+          onClick={getNewQuestions}
+          variant="outline"
+          className="cyber-btn flex items-center gap-2"
+        >
+          <SkipForward className="w-4 h-4" />
+          Next Set
+        </Button>
       </div>
       
       <div className="mb-8 p-4 bg-cyber-muted rounded-lg border border-cyber-primary/30">

@@ -1,6 +1,7 @@
+
 import Layout from "@/components/Layout";
 import GameCard from "@/components/GameCard";
-import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch } from "lucide-react";
+import { Shield, Lock, Brain, Trophy, ArrowRight, MessageSquare, Zap, User, Gamepad, Award, FileSearch, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -33,13 +34,6 @@ const Index = () => {
     return "Beginner";
   };
 
-  const stats = [
-    { label: "Phishing Attempts Blocked", value: "2.4B+" },
-    { label: "Account Breaches", value: "83M+" },
-    { label: "Avg. Attack Cost", value: "$4.45M" },
-    { label: "Ransomware Attacks", value: "5000+" },
-  ];
-
   return (
     <Layout>
       <div className="mb-12">
@@ -55,21 +49,11 @@ const Index = () => {
         )}
 
         <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon via-cyber-primary to-cyber-accent">
-          Cyber Sensei Quest
+          Cyber Sensei
         </h1>
         <p className="text-xl text-cyber-foreground/80 mb-8 max-w-3xl">
           Master the art of cybersecurity through interactive games, challenges, and learning. Defend against threats and become a digital security expert.
         </p>
-        
-        {/* Stats section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          {stats.map((stat, index) => (
-            <div key={index} className="p-4 bg-cyber-muted rounded-lg border border-cyber-primary/20">
-              <div className="text-3xl font-bold text-cyber-primary mb-1">{stat.value}</div>
-              <div className="text-sm text-cyber-foreground/70">{stat.label}</div>
-            </div>
-          ))}
-        </div>
 
         {/* User Scoreboard */}
         {username && (
@@ -113,6 +97,14 @@ const Index = () => {
             path="/ai-chatbot"
             difficulty="easy"
             buttonText="Get Help Now"
+          />
+          <GameCard
+            title="Cyber Knowledge Hub"
+            description="Expand your cybersecurity expertise with interactive quizzes, case studies, and the latest threat intelligence."
+            icon={<BookOpen className="w-6 h-6" />}
+            path="/knowledge-hub"
+            difficulty="medium"
+            buttonText="Learn More"
           />
           <GameCard
             title="Phishing Defense"

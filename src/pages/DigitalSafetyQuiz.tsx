@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -23,9 +24,10 @@ const DigitalSafetyQuiz = () => {
   const [score, setScore] = useState(0);
   const [quizCompleted, setQuizCompleted] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
+  const [shuffledQuestions, setShuffledQuestions] = useState<Question[]>([]);
   const { toast } = useToast();
 
-  const questions: Question[] = [
+  const baseQuestions: Question[] = [
     {
       id: 1,
       text: "What is a strong password?",
@@ -116,7 +118,24 @@ const DigitalSafetyQuiz = () => {
     }
   ];
 
+  // Function to shuffle array
+  const shuffleArray = (array: Question[]) => {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  };
+
+  // Shuffle questions on component mount
+  useEffect(() => {
+    setShuffledQuestions(shuffleArray(baseQuestions));
+  }, []);
+
   const startQuiz = () => {
+    // Shuffle questions each time quiz starts
+    setShuffledQuestions(shuffleArray(baseQuestions));
     setQuizStarted(true);
     setCurrentQuestionIndex(0);
     setScore(0);
@@ -131,7 +150,7 @@ const DigitalSafetyQuiz = () => {
     setSelectedAnswerId(optionId);
     setAnswered(true);
     
-    const currentQuestion = questions[currentQuestionIndex];
+    const currentQuestion = shuffledQuestions[currentQuestionIndex];
     const selectedOption = currentQuestion.options.find(option => option.id === optionId);
     
     if (selectedOption?.isCorrect) {
@@ -150,7 +169,7 @@ const DigitalSafetyQuiz = () => {
   };
 
   const handleNext = () => {
-    if (currentQuestionIndex < questions.length - 1) {
+    if (currentQuestionIndex < shuffledQuestions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
       setSelectedAnswerId(null);
       setAnswered(false);
@@ -202,6 +221,10 @@ const DigitalSafetyQuiz = () => {
                 <div className="w-2 h-2 bg-cyber-primary rounded-full mr-2"></div>
                 <span>Perfect for beginners and those wanting to refresh their skills</span>
               </li>
+              <li className="flex items-center">
+                <div className="w-2 h-2 bg-cyber-primary rounded-full mr-2"></div>
+                <span>Questions are shuffled each time for a fresh experience</span>
+              </li>
             </ul>
 
             <Button onClick={startQuiz} className="cyber-btn">
@@ -212,27 +235,27 @@ const DigitalSafetyQuiz = () => {
           <div className="p-6 bg-cyber-muted/80 border border-cyber-primary/30 rounded-lg text-center">
             <Trophy className="w-16 h-16 text-cyber-warning mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-2 text-cyber-neon">Quiz Complete!</h2>
-            <p className="text-lg mb-6">Your score: {score} out of {questions.length}</p>
+            <p className="text-lg mb-6">Your score: {score} out of {shuffledQuestions.length}</p>
             
             <div className="mb-6">
               <div className="mb-2">Performance</div>
               <div className="w-full bg-cyber-background h-8 rounded-full overflow-hidden">
                 <div 
                   className={`h-full ${
-                    score / questions.length >= 0.7 ? 'bg-cyber-success' : 
-                    score / questions.length >= 0.5 ? 'bg-cyber-warning' : 
+                    score / shuffledQuestions.length >= 0.7 ? 'bg-cyber-success' : 
+                    score / shuffledQuestions.length >= 0.5 ? 'bg-cyber-warning' : 
                     'bg-cyber-danger'
                   } rounded-full flex items-center justify-center text-xs text-white font-bold`}
-                  style={{ width: `${(score / questions.length) * 100}%` }}
+                  style={{ width: `${(score / shuffledQuestions.length) * 100}%` }}
                 >
-                  {Math.round((score / questions.length) * 100)}%
+                  {Math.round((score / shuffledQuestions.length) * 100)}%
                 </div>
               </div>
             </div>
             
-            {score / questions.length >= 0.7 ? (
+            {score / shuffledQuestions.length >= 0.7 ? (
               <p className="mb-6 text-cyber-success">Great job! You have a good understanding of digital safety principles.</p>
-            ) : score / questions.length >= 0.5 ? (
+            ) : score / shuffledQuestions.length >= 0.5 ? (
               <p className="mb-6 text-cyber-warning">Good effort! You know some basics, but there's room to improve your knowledge.</p>
             ) : (
               <p className="mb-6 text-cyber-danger">You should review cybersecurity basics to better protect yourself online.</p>
@@ -249,59 +272,61 @@ const DigitalSafetyQuiz = () => {
             {/* Quiz progress */}
             <div className="mb-6">
               <div className="flex justify-between mb-2">
-                <span>Question {currentQuestionIndex + 1} of {questions.length}</span>
+                <span>Question {currentQuestionIndex + 1} of {shuffledQuestions.length}</span>
                 <span>Score: {score}</span>
               </div>
-              <Progress value={((currentQuestionIndex) / questions.length) * 100} className="h-2" />
+              <Progress value={((currentQuestionIndex) / shuffledQuestions.length) * 100} className="h-2" />
             </div>
             
             {/* Question */}
-            <div className="mb-6">
-              <h2 className="text-xl font-bold mb-4 text-cyber-primary">
-                {questions[currentQuestionIndex].text}
-              </h2>
-              
-              <div className="space-y-3">
-                {questions[currentQuestionIndex].options.map((option) => {
-                  const isSelected = selectedAnswerId === option.id;
-                  const showResult = answered;
-                  
-                  return (
-                    <button
-                      key={option.id}
-                      onClick={() => handleOptionSelect(option.id)}
-                      disabled={answered}
-                      className={`w-full text-left p-4 rounded-lg border transition-colors flex items-center ${
-                        isSelected && showResult
-                          ? option.isCorrect
+            {shuffledQuestions.length > 0 && (
+              <div className="mb-6">
+                <h2 className="text-xl font-bold mb-4 text-cyber-primary">
+                  {shuffledQuestions[currentQuestionIndex].text}
+                </h2>
+                
+                <div className="space-y-3">
+                  {shuffledQuestions[currentQuestionIndex].options.map((option) => {
+                    const isSelected = selectedAnswerId === option.id;
+                    const showResult = answered;
+                    
+                    return (
+                      <button
+                        key={option.id}
+                        onClick={() => handleOptionSelect(option.id)}
+                        disabled={answered}
+                        className={`w-full text-left p-4 rounded-lg border transition-colors flex items-center ${
+                          isSelected && showResult
+                            ? option.isCorrect
+                              ? "border-cyber-success bg-cyber-success/10"
+                              : "border-cyber-danger bg-cyber-danger/10"
+                            : showResult && option.isCorrect
                             ? "border-cyber-success bg-cyber-success/10"
-                            : "border-cyber-danger bg-cyber-danger/10"
-                          : showResult && option.isCorrect
-                          ? "border-cyber-success bg-cyber-success/10"
-                          : isSelected
-                          ? "border-cyber-primary bg-cyber-background/70"
-                          : "border-cyber-foreground/30 bg-cyber-background/50 hover:border-cyber-primary"
-                      }`}
-                    >
-                      <span className="w-8 h-8 rounded-full border flex items-center justify-center mr-3 flex-shrink-0">
-                        {option.id}
-                      </span>
-                      <span>{option.text}</span>
-                      {showResult && option.isCorrect && (
-                        <Check className="ml-auto text-cyber-success" />
-                      )}
-                      {showResult && isSelected && !option.isCorrect && (
-                        <X className="ml-auto text-cyber-danger" />
-                      )}
-                    </button>
-                  );
-                })}
+                            : isSelected
+                            ? "border-cyber-primary bg-cyber-background/70"
+                            : "border-cyber-foreground/30 bg-cyber-background/50 hover:border-cyber-primary"
+                        }`}
+                      >
+                        <span className="w-8 h-8 rounded-full border flex items-center justify-center mr-3 flex-shrink-0">
+                          {option.id}
+                        </span>
+                        <span>{option.text}</span>
+                        {showResult && option.isCorrect && (
+                          <Check className="ml-auto text-cyber-success" />
+                        )}
+                        {showResult && isSelected && !option.isCorrect && (
+                          <X className="ml-auto text-cyber-danger" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
             
             {answered && (
               <Button onClick={handleNext} className="cyber-btn w-full">
-                {currentQuestionIndex < questions.length - 1 ? "Next Question" : "See Results"}
+                {currentQuestionIndex < shuffledQuestions.length - 1 ? "Next Question" : "See Results"}
               </Button>
             )}
           </div>

@@ -43,8 +43,18 @@ const AIChatbot = () => {
     setIsLoading(true);
 
     try {
-      // Generate AI response using Gemini
-      const botResponse = await generateCyberAssistResponse(inputText);
+      // Create conversation history for context
+      const conversationHistory = messages.slice(-6).map(msg => 
+        `${msg.isUser ? 'User' : 'Bot'}: ${msg.text}`
+      );
+      
+      console.log('Sending user input:', inputText);
+      console.log('Conversation history:', conversationHistory);
+      
+      // Generate AI response using Gemini with conversation context
+      const botResponse = await generateCyberAssistResponse(inputText, conversationHistory);
+      
+      console.log('Received bot response:', botResponse);
       
       setMessages((prev) => [
         ...prev,
